@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ARC Home Renovation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7f7;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #111;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f5b400;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 85vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #f5b400;
+            color: #111;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #fff;
+        }
+
+        /* GENERAL */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        /* SERVICES */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .service-card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #666;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #111;
+            color: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #ddd;
+            font-size: 18px;
+        }
+
+        /* PROJECTS */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .project {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .project img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 5px;
+        }
+
+        /* WHY ARC */
+        .why {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .why-box {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+        }
+
+        .why-box h3 {
+            margin: 12px 0;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #f5b400;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .contact-button {
+            background: #111;
+            color: white;
+        }
+
+        .contact-button:hover {
+            background: white;
+            color: #111;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            color: #aaa;
+        }
+
+        /* MOBILE */
+        @media (max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .services,
+            .projects,
+            .why {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        ARC
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Transform Your Home With ARC</h1>
+
+        <p>
+            Professional home renovation solutions designed
+            to make your space beautiful, functional and comfortable.
+        </p>
+
+        <a href="#contact" class="button">
+            Get a Free Quote
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section id="services">
+
+    <div class="section-title">
+
+        <h2>Our Renovation Services</h2>
+
+        <p>
+            Complete renovation solutions for your home.
+        </p>
+
+    </div>
+
+
+    <div class="services">
+
+        <div class="service-card">
+
+            <div class="icon">🏠</div>
+
+            <h3>Complete Home Renovation</h3>
+
+            <p>
+                From planning to finishing, we transform
+                your home into a modern and comfortable space.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🍳</div>
+
+            <h3>Kitchen Renovation</h3>
+
+            <p>
+                Modern kitchen designs, cabinets,
+                countertops and complete kitchen makeovers.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🚿</div>
+
+            <h3>Bathroom Renovation</h3>
+
+            <p>
+                Stylish and practical bathroom renovation
+                solutions designed around your needs.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🛋️</div>
+
+            <h3>Living Room</h3>
+
+            <p>
+                Create a beautiful living space with
+                modern finishes and custom designs.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🧱</div>
+
+            <h3>Flooring & Tiling</h3>
+
+            <p>
+                Professional flooring and tiling
+                installation for every part of your home.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🎨</div>
+
+            <h3>Painting & Finishing</h3>
+
+            <p>
+                Quality painting and finishing work
+                to give your home the perfect final touch.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="about-content">
+
+        <div class="section-title">
+
+            <h2>About ARC</h2>
+
+        </div>
+
+        <p>
+            ARC Home Renovation is dedicated to transforming
+            houses into beautiful and comfortable homes.
+            We focus on quality workmanship, attention to detail
+            and customer satisfaction.
+        </p>
+
+        <br>
+
+        <p>
+            Whether you are planning a complete home renovation
+            or simply upgrading your kitchen or bathroom,
+            ARC is here to help bring your ideas to life.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="section-title">
+
+        <h2>Our Recent Projects</h2>
+
+        <p>
+            Take a look at some of our renovation work.
+        </p>
+
+    </div>
+
+
+    <div class="projects">
+
+        <div class="project">
+
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80">
+
+            <div class="project-info">
+
+                <h3>Modern Living Room</h3>
+
+                <p>Complete living room renovation.</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80">
+
+            <div class="project-info">
+
+                <h3>Modern Kitchen</h3>
+
+                <p>Complete kitchen transformation.</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80">
+
+            <div class="project-info">
+
+                <h3>Luxury Bathroom</h3>
+
+                <p>Modern bathroom renovation.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY ARC -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Why Choose ARC?</h2>
+
+    </div>
+
+
+    <div class="why">
+
+        <div class="why-box">
+
+            <div class="icon">⭐</div>
+
+            <h3>Quality Work</h3>
+
+            <p>We focus on quality and attention to detail.</p>
+
+        </div>
+
+
+        <div class="why-box">
+
+            <div class="icon">💰</div>
+
+            <h3>Fair Pricing</h3>
+
+            <p>Transparent pricing with no unnecessary surprises.</p>
+
+        </div>
+
+
+        <div class="why-box">
+
+            <div class="icon">⏱️</div>
+
+            <h3>On-Time</h3>
+
+            <p>We respect your time and project schedule.</p>
+
+        </div>
+
+
+        <div class="why-box">
+
+            <div class="icon">🤝</div>
+
+            <h3>Customer Focus</h3>
+
+            <p>Your satisfaction is our priority.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>Ready to Renovate?</h2>
+
+    <p>
+        Contact ARC today for a free consultation and quotation.
+    </p>
+
+    <a href="tel:+6591234567" class="button contact-button">
+        📞 Call ARC
+    </a>
+
+    &nbsp;
+
+    <a href="https://wa.me/6591234567" class="button contact-button">
+        💬 WhatsApp
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>ARC Home Renovation</h3>
+
+    <p>
+        Quality Renovation. Beautiful Homes.
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 ARC Home Renovation. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
